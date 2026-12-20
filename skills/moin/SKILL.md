@@ -36,14 +36,18 @@ ihr vom Gleichen redet, schlägst den ersten Schritt vor – und wartest auf das
 
 ### 1. Die Übergabe lesen
 
-Lies `docs/HANDOFF.md` (oder den genannten Pfad). Existiert die Datei nicht oder
-ist sie leer, gibt es keine Übergabe – sag das kurz und frag, was heute ansteht.
-Die restlichen Schritte entfallen dann; erfinde keinen Kontext, der nicht da ist.
+Lies `docs/HANDOFF.md` (oder den genannten Pfad). Hat sie Inhalt, ist sie die
+Übergabe – such dann nicht nach weiteren Handoff-Dateien, weiter mit Schritt 2.
 
-Liegt stattdessen eine `HANDOFF.md` außerhalb von `docs/` (z. B. im Projekt-Root
-aus einer früheren Session), übernimm sie nicht stillschweigend – das ist eine
-neue Stolperfalle (siehe Schritt 2). Leg sie als Abweichung vor und frag, ob
-du sie als Quelle nimmst und nach `docs/HANDOFF.md` ziehst.
+Nur wenn die Datei fehlt oder leer ist: Schau, ob eine `HANDOFF.md` außerhalb von
+`docs/` liegt (z. B. im Projekt-Root aus einer früheren Session). Wenn ja,
+übernimm sie nicht stillschweigend – das ist eine neue Stolperfalle (siehe
+Schritt 2). Leg sie als Abweichung vor und frag, ob du sie als Quelle nimmst und
+nach `docs/HANDOFF.md` ziehst.
+
+Findest du auch dort nichts, gibt es keine Übergabe – sag das kurz und frag, was
+heute ansteht. Die restlichen Schritte entfallen dann; erfinde keinen Kontext,
+der nicht da ist.
 
 ### 2. Gegen die Realität prüfen
 
