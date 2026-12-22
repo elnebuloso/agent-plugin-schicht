@@ -21,8 +21,9 @@ claude plugin update schicht@elnebuloso
 ### Moin – `/schicht:moin`
 
 Wiedereinstieg zu Session-Beginn: liest die Übergabe (`docs/HANDOFF.md`),
-gleicht sie mit dem echten Stand ab (git, erwähnte Dateien), zeigt Verständnis
-und schlägt den ersten Schritt vor.
+gleicht sie mit dem echten Stand ab (git, erwähnte Dateien), zeigt Verständnis,
+legt Regelvorschläge aus der Übergabe zur Entscheidung vor und schlägt den ersten
+Schritt vor.
 
 ### Besenrein – `/schicht:besenrein`
 
@@ -43,13 +44,14 @@ in `docs/ratschlag/`. Das Verfahren folgt Andrej Karpathys Idee eines „LLM Cou
 
 Sauberes Arbeitsende ohne Rückfragen: spürt offene Enden und Stolperfallen
 auf, schreibt die Session-Übergabe nach `docs/HANDOFF.md` jedes Mal neu und so
-kurz wie möglich und gibt einen Start-Prompt für morgen mit. Liest dafür nur die
-alte Übergabe und `git status`.
+kurz wie möglich und gibt einen Start-Prompt für morgen mit. Dauerhafte Stolperfallen
+schlägt es als Regel für eine Projektdatei vor, `moin` fragt am Morgen danach. Liest
+dafür nur die alte Übergabe und `git status`.
 
 ## Grundprinzip
 
 Alle Skills folgen derselben eisernen Regel: **Es wird eigenständig
 dokumentiert, aber nichts eigenmächtig entsorgt.** Jede Löschung läuft erst als
 Vorschlag über den Nutzer. Einzige Ausnahme: `feierabend` schreibt seine eigene
-Übergabe ohne Rückfrage neu oder leert sie – die alte Fassung liegt in git.
-Andere Dateien nennt er nur.
+Übergabe ohne Rückfrage neu oder leert sie und übernimmt dabei alles Offene – ob
+die Datei in git liegt, entscheidet das Projekt. Andere Dateien nennt er nur.

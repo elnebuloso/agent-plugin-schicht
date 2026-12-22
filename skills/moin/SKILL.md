@@ -3,7 +3,8 @@ name: moin
 description: >-
   Moin – Wiedereinstieg in laufende Arbeit zu Beginn einer Session: hinterlassene
   Übergabe (Handoff) übernehmen, gegen den echten Stand (git, Commits, erwähnte
-  Dateien) abgleichen, Verständnis zeigen und den ersten Schritt vorschlagen.
+  Dateien) abgleichen, Verständnis zeigen, Regelvorschläge vorlegen und den
+  ersten Schritt vorschlagen.
   Nutze diesen Skill, wenn der Nutzer sich erst orientieren will – wo steht das
   Projekt, was war gestern, wie geht's weiter – bevor er eine konkrete Aufgabe
   gibt; also beim Tages- oder Pausen-Einstieg, der an früher Begonnenes anknüpft.
@@ -58,8 +59,8 @@ etwas passiert. Gleiche die Übergabe mit dem tatsächlichen Stand ab:
 - die erwähnten Dateien und Codestellen – existieren sie, sehen sie aus wie
   beschrieben?
 
-Die Übergabe enthält bewusst keinen Git-Stand. Neue Commits, ein Push oder der
-Commit der Übergabe selbst sind deshalb keine Abweichung. Steht in einer älteren
+Die Übergabe enthält bewusst keinen Git-Stand. Neue Commits oder ein Push sind
+deshalb keine Abweichung – ebenso wenig, ob die Übergabe selbst in git liegt. Steht in einer älteren
 Übergabe doch ein Git-Stand (SHA, Commit-Liste, „ahead of origin“), ignorier ihn –
 maßgeblich ist, was git jetzt zeigt.
 
@@ -81,3 +82,10 @@ vom Gleichen redet, bevor es losgeht.
 Nenn den konkreten ersten Handgriff für heute – klein genug, um direkt
 anzufangen, sinnvoll genug, um Schwung zu holen. **Dann warte auf das Go.** Erst
 danach wird gearbeitet; preschen ist nicht der Job dieses Schritts.
+
+**Regelvorschläge** aus der Übergabe legst du in derselben Nachricht vor:
+nummeriert, je Vorschlag Regeltext und Zieldatei, damit der Nutzer einzeln
+annehmen, ändern oder ablehnen kann. Steht die Regel dort schon, sag das statt
+sie vorzuschlagen. Nach der Antwort schreibst du die angenommenen in ihre
+Zieldatei und streichst alle entschiedenen – angenommene wie abgelehnte – aus der
+Übergabe. Unbeantwortete bleiben stehen.

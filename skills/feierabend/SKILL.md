@@ -4,7 +4,8 @@ description: >-
   Beende den Arbeitstag sauber: Schreibe eine Session-Übergabe (Handoff), damit
   die nächste Session mit frischem Context ohne Reibung weitermacht. Halte
   nächste Schritte und offene Entscheidungen fest, spüre offene Enden und
-  Stolperfallen für morgen auf und gib einen Start-Prompt mit. Nutze diesen Skill, sobald der Nutzer die
+  Stolperfallen für morgen auf, schlag dauerhafte Stolperfallen als Regeln vor
+  und gib einen Start-Prompt mit. Nutze diesen Skill, sobald der Nutzer die
   Arbeit beenden, weggehen oder den Stand für die nächste Session sichern will –
   auch ganz knapp oder beiläufig. Dazu gehören: "Feierabend", /feierabend,
   "feierabend-kram", "das reicht für heute", "ich muss/gehe gleich weg", "laptop
@@ -37,9 +38,11 @@ weiterarbeiten kann. Dafür gilt eine Regel, die alles andere überschreibt:
 
 > **Die Übergabe-Datei räumst du eigenständig auf, andere Dateien entsorgst du
 > nie.** Die Handoff-Datei darfst du ohne Rückfrage neu schreiben oder leeren –
-> ihre alte Fassung liegt in git. Jede andere Datei löschst du nicht, auch keine
-> lose oder untrackte: Du nennst sie in der Abschlussnachricht, der Nutzer
-> entscheidet.
+> sie ist deine Arbeitsdatei, und was darin noch offen ist, übernimmst du in die
+> neue Fassung. Ob sie in git liegt, entscheidet das Projekt; darauf verlässt du
+> dich nicht. Jede andere Datei löschst du nicht, auch keine lose oder untrackte:
+> Du nennst sie in der Abschlussnachricht, der Nutzer entscheidet. Auch Regeln
+> schreibst du nicht selbst – du schlägst sie nur vor.
 
 ## Was du liest
 
@@ -80,6 +83,16 @@ ausrutschen könnte. Such sie in genau zwei Durchgängen:
 Danach ist Schluss – ein dritter gleicher Durchgang findet selten Neues. Was
 für morgen keine Rolle spielt, lässt du weg.
 
+**Sortieren:** Jede Stolperfalle gehört an genau einen Ort.
+
+- **Kurzlebig** – sie hängt an der laufenden Arbeit (halbfertige Entscheidung,
+  Workaround im Umbau): in die Übergabe.
+- **Behebbar** – die Falle lässt sich beseitigen (Skript, Konfiguration, Code):
+  als nächster Schritt in die Übergabe, nicht als Regel.
+- **Dauerhaft** – jeder Agent, der in diesem Projekt arbeitet, muss es wissen,
+  und es steht noch nirgends: als Regelvorschlag (siehe Schritt 2). Sei sparsam:
+  Jede Regel kostet jeden Agenten in jeder Session Context.
+
 ### 2. Die Übergabe in einem Zug schreiben
 
 **Handoff nötig:** Schreib die Datei **komplett neu**, ergänze sie nicht. Aus
@@ -93,16 +106,31 @@ als Nächstes an? Welche Entscheidungen sind noch offen? Wo lauern die
 Stolperfallen?* Erzwinge kein starres Schema – richte dich nach dem, was diese
 Session wirklich gebraucht hat.
 
+**Regelvorschläge** stehen in einem eigenen Abschnitt der Übergabe, je Vorschlag
+der fertige Regeltext und die Zieldatei. Geschrieben werden sie erst nach
+Zustimmung des Nutzers – danach fragt `moin` in der nächsten Session. Die
+Zieldatei wählst du aus dem, was du aus der Session schon kennst, ohne zu suchen:
+
+1. eine passende bestehende `.claude/rules/<thema>.md`,
+2. eine neue `.claude/rules/<thema>.md`, wenn das Projekt den Ordner schon nutzt,
+3. sonst die Agenten-Anweisungen des Projekts (`AGENTS.md` oder `CLAUDE.md`, je
+   nachdem, was es gibt).
+
+Passt nichts, schlag eine neue `.claude/rules/<thema>.md` vor. Nur Dateien des
+Projekts, nie die globalen Regeln des Nutzers: Das Wissen gehört zu diesem
+Projekt. Offene Vorschläge aus der alten Fassung übernimmst du wie alles Offene.
+
 > **Was git zeigt, gehört nicht in die Übergabe.** Keine SHAs, keine
 > Commit-Anzahl, keine Commit-Liste, kein „ahead of origin“, kein Push-Status:
-> Das ist veraltet, sobald etwas committet wird – spätestens mit dem Commit der
-> Übergabe selbst –, und `git status` / `git log` zeigen den aktuellen Stand
-> ohnehin. Die Übergabe trägt, was git nicht weiß: nächste Schritte, offene
-> Entscheidungen, Stolperfallen.
+> Das ist veraltet, sobald etwas committet wird, und `git status` / `git log`
+> zeigen den aktuellen Stand ohnehin. Die Übergabe trägt, was git nicht weiß:
+> nächste Schritte, offene Entscheidungen, kurzlebige Stolperfallen,
+> Regelvorschläge.
 
-**Kein Handoff nötig:** Liegt die Handoff-Datei noch mit Inhalt aus einer
-früheren Session herum, leere sie – sonst läuft das Morgen-Ich in veraltete
-Infos. Gibt es keine oder ist sie leer, schreibst du nichts.
+**Kein Handoff nötig** (auch keine offenen Regelvorschläge): Liegt die
+Handoff-Datei noch mit Inhalt aus einer früheren Session herum, leere sie –
+sonst läuft das Morgen-Ich in veraltete Infos. Gibt es keine oder ist sie leer,
+schreibst du nichts.
 
 ### 3. Abschlussnachricht
 
@@ -113,5 +141,6 @@ Kurz und in einer Nachricht:
   nur nennen, nicht löschen,
 - **mit Übergabe:** den kurzen Prompt, mit dem morgen der neue Tag startet –
   knapp, aber genug, um direkt Schwung zu holen,
+- **mit Regelvorschlägen:** wie viele es sind und dass `moin` danach fragt,
 - **ohne Übergabe:** kein Prompt, sondern eine kurze Bestätigung des
   besenreinen Zustands.
